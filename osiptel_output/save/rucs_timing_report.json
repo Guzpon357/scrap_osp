@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "total_batches": 1,
+    "total_rucs_processed": 83,
+    "total_successful": 83,
+    "total_phone_lines": 672,
+    "total_duration_seconds": 417.65,
+    "total_duration_formatted": "0:06:57",
+    "average_rucs_per_minute": 11.92,
+    "average_batch_duration": 417.65,
+    "success_rate": 100.0
+  },
+  "batches": [
+    {
+      "batch_number": 1,
+      "filename": "rucs_1000_parte1.csv",
+      "rucs_count": 83,
+      "successful_count": 83,
+      "total_lines": 672,
+      "start_time": "2026-04-28 15:04:29",
+      "end_time": "2026-04-28 15:11:27",
+      "duration_seconds": 417.65,
+      "duration_formatted": "0:06:57",
+      "rucs_per_minute": 11.92
+    }
+  ]
+}

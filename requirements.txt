@@ -1,0 +1,22 @@
+# OSIPTEL Scraper - Production Dependencies
+# ==========================================
+# Install with: pip install -r requirements.txt
+
+# Browser automation with anti-detection
+camoufox
+
+# Async file operations
+aiofiles
+
+# Async HTTP for testing
+aiohttp
+
+# Data processing
+pandas
+openpyxl
+
+# System monitoring (for auto-optimization)
+psutil
+
+# Note: After installing, run:
+# python -m camoufox fetch

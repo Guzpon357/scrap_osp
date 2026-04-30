@@ -1,0 +1,20 @@
+{
+  "total_rucs": 5932,
+  "processed": 20856,
+  "successful": 19569,
+  "failed": 1287,
+  "success_rate": 93.83,
+  "total_lines_found": 168464,
+  "estimated_bandwidth_mb": 11201.95,
+  "elapsed_seconds": 403320.8,
+  "rate_per_hour": 186.2,
+  "eta_seconds": -288605.7,
+  "errors_by_type": {
+    "proxy_error": 1138,
+    "page_load_error": 51,
+    "timeout": 98
+  },
+  "total_retries": 8201,
+  "start_time": "2026-04-23T23:09:26.534126",
+  "end_time": "2026-04-28T15:11:27.337567"
+}

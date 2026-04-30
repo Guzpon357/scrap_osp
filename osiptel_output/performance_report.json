@@ -1,0 +1,33 @@
+{
+  "timing": {
+    "start_time": "2026-04-28T15:04:29.644582",
+    "end_time": "2026-04-28T15:11:27.460700",
+    "total_duration": "0:06:57",
+    "total_seconds": 417.82
+  },
+  "rucs": {
+    "total_to_process": 5932,
+    "processed": 20856,
+    "successful": 19569,
+    "failed": 1287,
+    "remaining": -14924,
+    "success_rate": 93.83
+  },
+  "speed": {
+    "rucs_per_minute": 2995.0,
+    "rucs_per_hour": 179700.1,
+    "rucs_per_worker_per_hour": 29950.02
+  },
+  "bandwidth": {
+    "used_mb": 11201.95,
+    "remaining_mb": -1201.95,
+    "avg_kb_per_ruc": 550.0
+  },
+  "workers": {
+    "count": 6,
+    "avg_efficiency": 0.0
+  },
+  "errors": {},
+  "retry_count": 0,
+  "finish_reason": "completed"
+}

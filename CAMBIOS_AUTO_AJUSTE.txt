@@ -1,0 +1,169 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║         🎯 SISTEMA DE AUTO-AJUSTE DE WORKERS - IMPLEMENTADO               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+DESCRIPCIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+Se ha agregado un sistema inteligente de detección y auto-ajuste de workers 
+que:
+
+1. Detecta cuando los navegadores Camoufox fallan por timeout
+2. Cuenta errores consecutivos
+3. Reduce automáticamente el número de workers cuando hay demasiados fallos
+4. Continúa scraping con menos presión en el sistema/proxy
+5. Se recupera automáticamente si todo vuelve a la normalidad
+
+
+CAMBIOS TÉCNICOS
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 osiptel_main.py (ScraperOrchestrator)
+  ✅ Agregado tracking de errores:
+     - timeout_errors: Total de timeouts
+     - consecutive_timeout_errors: Contador consecutivo
+     - max_consecutive_timeouts: Umbral (3)
+     - workers_reduced: Flag de estado
+
+  ✅ Nuevo método: _handle_browser_timeout_error()
+     - Detecta 3+ timeouts consecutivos
+     - Reduce workers automáticamente a la mitad
+     - Loguea acciones claras
+
+  ✅ Nuevo método: _reset_timeout_counter()
+     - Reinicia contador en éxito
+     - Evita reducciones innecesarias
+
+  ✅ Modificado: run()
+     - Pasa error_callback a workers
+     - Valida ajustes en loop principal
+
+📝 osiptel_worker.py (Worker)
+  ✅ Agregado: error_callback parameter
+  ✅ Agregado: _consecutive_browser_errors tracking
+  ✅ Mejorado: _process_ruc_with_retries()
+     - Detecta timeouts al inicializar navegador
+     - Reporta errores automáticamente
+
+
+CÓMO FUNCIONA
+═══════════════════════════════════════════════════════════════════════════════
+
+Flujo automático:
+
+  INICIO
+    ↓
+  Script detecta 10 cores → Calcula 12 workers óptimos
+    ↓
+  Inicia 12 workers
+    ↓
+  [PROBLEMA DETECTADO]
+  Worker intenta crear navegador → TIMEOUT 180s
+    ↓
+  timeout_errors++ (contador = 1/3)
+    ↓
+  ¿3 timeouts? NO → Reintenta con IP rotada
+    ↓
+  [Repite 2 veces más]
+    ↓
+  ¿3 timeouts? SÍ → ACCIÓN AUTOMÁTICA
+    ↓
+  🔴 REDUCE: workers 12 → 6
+  Log: "Demasiados errores de timeout detectados!"
+  Log: "Reduciendo workers: 12 → 6"
+    ↓
+  timeout_errors = 0 (reset)
+    ↓
+  Continúa scraping con 6 workers
+    ↓
+  Si sigue fallando: 6 → 3 → (mín: 2)
+  Si todo OK: Mantiene workers actual
+
+
+LOGS QUE VERÁS
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  Error de timeout del navegador detectado (1/3)
+⚠️  Error de timeout del navegador detectado (2/3)
+⚠️  Error de timeout del navegador detectado (3/3)
+
+🔴 Demasiados errores de timeout de navegador detectados!
+   Reduciendo workers: 12 → 6
+   Esto ocurre cuando el sistema/proxy no puede manejar tantos navegadores.
+   El scraper continuará con menos workers.
+
+✅ Navegador iniciado exitosamente. Contador de timeout reset.
+
+
+USO
+═══════════════════════════════════════════════════════════════════════════════
+
+Simplemente ejecuta el script como siempre:
+
+  python run_auto.py "ruta/a/archivo.csv"
+
+El sistema:
+  ✅ Detecta recursos automáticamente
+  ✅ Calcula workers óptimos
+  ✅ Monitorea errores en tiempo real
+  ✅ Se ajusta automáticamente si hay problemas
+  ✅ Continúa scraping sin intervención
+
+
+CONFIGURACIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+Si quieres ajustar sensibilidad, edita osiptel_main.py, en ScraperOrchestrator.__init__:
+
+  self.max_consecutive_timeouts = 3  # Cambiar este valor
+
+Opciones:
+  3 = Espera 3 timeouts antes de reducir (tolerante, actual)
+  2 = Reduce después de 2 timeouts (moderado)
+  1 = Reduce después de 1 timeout (agresivo)
+
+
+VENTAJAS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ AUTOMÁTICO
+   Sin intervención manual. Se auto-ajusta según necesidad.
+
+✅ INTELIGENTE
+   Detecta solo problemas reales (timeouts del navegador).
+   No reduce innecesariamente.
+
+✅ RESILIENTE
+   Se recupera automáticamente cuando todo vuelve a la normalidad.
+
+✅ ESCALABLE
+   Funciona con cualquier combinación de sistema/proxy/recursos.
+
+✅ DETALLADO
+   Logs claros que muestran exactamente qué está pasando.
+
+✅ SEGURO
+   Mantiene un mínimo de 2 workers para continuar procesando.
+
+
+PRÓXIMAS EJECUCIONES
+═══════════════════════════════════════════════════════════════════════════════
+
+Cuando ejecutes el script nuevamente:
+
+  cd c:\Users\Acer\Desktop\OSP
+  .\venv\Scripts\activate
+  python run_auto.py "c:\Users\Acer\Desktop\OSP\rucs\RUCS_a_scrapear_1_228k_parte_2_de_2.csv"
+
+El nuevo sistema automáticamente:
+  1. Detectará si hay problemas de timeout
+  2. Reducirá workers si es necesario
+  3. Continuará procesando RUCs
+  4. Se ajustará dinámicamente
+
+¡Sin que tengas que hacer nada! 🎯
+
+═══════════════════════════════════════════════════════════════════════════════
+Implementación completada: 2025-12-08
+Archivos modificados: osiptel_main.py, osiptel_worker.py
+═══════════════════════════════════════════════════════════════════════════════
